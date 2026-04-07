@@ -1,0 +1,7 @@
+{
+  "name": "Paleev Creations",
+  "description": "Paleev Creations - Premium fashion and apparel with AI-powered styling advice. Discover curated collections for men, women, and kids.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
