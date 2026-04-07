@@ -34,7 +34,6 @@ const Home: React.FC = () => {
             <ArrowRight className="ml-3 w-6 h-6" />
           </Link>
         </div>
-        </div>
       </section>
 
       {/* Categories Grid */}
