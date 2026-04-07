@@ -51,7 +51,7 @@ const Navbar: React.FC = () => {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">
-             <div className="w-8 h-8 bg-primary text-white flex items-center justify-center rounded-tr-lg rounded-bl-lg font-serif font-bold text-xl">A</div>
+             <div className="w-8 h-8 bg-primary text-white flex items-center justify-center rounded-tr-lg rounded-bl-lg font-serif font-bold text-xl">P</div>
              <span className="font-serif text-2xl font-bold tracking-tight text-primary">Paleev Creations</span>
           </Link>
 
