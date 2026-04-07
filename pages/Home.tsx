@@ -9,28 +9,31 @@ const Home: React.FC = () => {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative h-[80vh] flex items-center justify-center overflow-hidden">
+      <section className="relative h-[85vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
-          <img 
-            src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=2070&auto=format&fit=crop" 
-            alt="Hero Background" 
+          <img
+            src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=2070&auto=format&fit=crop"
+            alt="Hero Background"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-black/40" />
+          <div className="absolute inset-0 bg-gradient-to-br from-elegant/60 via-primary/40 to-accent/20" />
+          <div className="absolute inset-0 bg-gradient-to-t from-cream/10 to-transparent" />
         </div>
-        <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif font-bold text-white mb-6 animate-in slide-in-from-bottom-10 fade-in duration-700">
-            Define Your <span className="text-accent">Style</span>
+        <div className="relative z-10 text-center px-4 max-w-5xl mx-auto">
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif font-bold text-white mb-8 animate-in slide-in-from-bottom-10 fade-in duration-1000 drop-shadow-2xl">
+            Define Your <span className="bg-gradient-to-r from-accent via-yellow-300 to-accent bg-clip-text text-transparent">Style</span>
           </h1>
-          <p className="text-lg md:text-xl text-gray-200 mb-8 max-w-2xl mx-auto">
+          <p className="text-xl md:text-2xl text-cream/90 mb-10 max-w-3xl mx-auto leading-relaxed font-light tracking-wide">
             Discover premium fashion crafted with passion. Curated collections for every style, powered by AI styling assistance.
           </p>
-          <Link 
-            to="/shop" 
-            className="inline-flex items-center px-8 py-3 bg-white text-primary text-lg font-medium rounded-full hover:bg-accent hover:text-white transition-all duration-300 transform hover:scale-105"
+          <Link
+            to="/shop"
+            className="inline-flex items-center px-10 py-4 bg-gradient-to-r from-accent to-primary text-white text-lg font-semibold rounded-full hover:from-primary hover:to-accent transition-all duration-500 transform hover:scale-110 shadow-luxury hover:shadow-2xl"
           >
-            Shop Collection <ArrowRight className="ml-2 w-5 h-5" />
+            Explore Collection
+            <ArrowRight className="ml-3 w-6 h-6" />
           </Link>
+        </div>
         </div>
       </section>
 

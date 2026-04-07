@@ -46,48 +46,53 @@ const Navbar: React.FC = () => {
   ];
 
   return (
-    <nav className="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-gray-100">
+    <nav className="sticky top-0 z-40 bg-cream/95 backdrop-blur-lg border-b border-accent/20 shadow-elegant">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
+        <div className="flex justify-between items-center h-18">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2">
-             <div className="w-8 h-8 bg-primary text-white flex items-center justify-center rounded-tr-lg rounded-bl-lg font-serif font-bold text-xl">P</div>
-             <span className="font-serif text-2xl font-bold tracking-tight text-primary">Paleev Creations</span>
+          <Link to="/" className="flex items-center gap-3 group">
+             <div className="w-10 h-10 bg-gradient-to-br from-accent to-primary text-white flex items-center justify-center rounded-tr-xl rounded-bl-xl font-serif font-bold text-xl shadow-luxury transform group-hover:scale-105 transition-all duration-300">P</div>
+             <span className="font-serif text-2xl font-bold tracking-tight text-elegant group-hover:text-primary transition-colors duration-300">Paleev Creations</span>
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center space-x-10">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 to={link.path}
-                className={`text-sm font-medium transition-colors hover:text-accent ${
-                  location.pathname === link.path ? 'text-primary' : 'text-gray-500'
+                className={`text-sm font-medium transition-all duration-300 hover:text-accent hover:scale-105 relative ${
+                  location.pathname === link.path 
+                    ? 'text-primary font-semibold' 
+                    : 'text-elegant/70 hover:text-elegant'
                 }`}
               >
                 {link.name}
+                {location.pathname === link.path && (
+                  <div className="absolute -bottom-1 left-0 right-0 h-0.5 bg-accent rounded-full"></div>
+                )}
               </Link>
             ))}
           </div>
 
           {/* Icons */}
-          <div className="flex items-center space-x-4">
-            <Link to="/login" className="text-gray-500 hover:text-primary transition-colors">
+          <div className="flex items-center space-x-6">
+            <Link to="/login" className="text-elegant/70 hover:text-primary transition-all duration-300 hover:scale-110">
               <UserIcon className="w-5 h-5" />
             </Link>
             <button 
               onClick={() => setIsCartOpen(true)}
-              className="relative text-gray-500 hover:text-primary transition-colors"
+              className="relative text-elegant/70 hover:text-primary transition-all duration-300 hover:scale-110"
             >
               <ShoppingBag className="w-5 h-5" />
               {cart.length > 0 && (
-                <span className="absolute -top-1 -right-1 bg-accent text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                <span className="absolute -top-1 -right-1 bg-accent text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-luxury">
                   {cart.length}
                 </span>
               )}
             </button>
             <button 
-              className="md:hidden text-gray-500"
+              className="md:hidden text-elegant/70 hover:text-primary transition-all duration-300"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             >
               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -98,14 +103,14 @@ const Navbar: React.FC = () => {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-white border-t border-gray-100">
-          <div className="px-4 pt-2 pb-4 space-y-1">
+        <div className="md:hidden bg-cream/98 backdrop-blur-lg border-t border-accent/20 shadow-elegant">
+          <div className="px-4 pt-4 pb-6 space-y-2">
              {navLinks.map((link) => (
               <Link
                 key={link.name}
                 to={link.path}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50"
+                className="block px-4 py-3 rounded-lg text-base font-medium text-elegant hover:bg-accent/10 hover:text-primary transition-all duration-300 transform hover:translate-x-1"
               >
                 {link.name}
               </Link>
@@ -216,48 +221,52 @@ const CartSidebar: React.FC = () => {
 
 const Footer: React.FC = () => {
   return (
-    <footer className="bg-gray-900 text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <footer className="bg-elegant text-secondary">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="col-span-1 md:col-span-1">
-            <h3 className="font-serif text-2xl font-bold mb-4">Paleev Creations</h3>
-            <p className="text-gray-400 text-sm">
-              Creating fashion with passion. Premium apparel for every style and occasion.
+            <h3 className="font-serif text-3xl font-bold mb-4 bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">Paleev Creations</h3>
+            <p className="text-secondary/80 text-sm leading-relaxed">
+              Crafting elegance through fashion. Premium apparel for the discerning style enthusiast.
             </p>
           </div>
           <div>
-            <h4 className="font-bold mb-4 text-accent">Shop</h4>
-            <ul className="space-y-2 text-gray-400 text-sm">
-              <li><Link to="/shop?category=Men" className="hover:text-white">Men</Link></li>
-              <li><Link to="/shop?category=Women" className="hover:text-white">Women</Link></li>
-              <li><Link to="/shop?category=Kids" className="hover:text-white">Kids</Link></li>
-              <li><Link to="/shop" className="hover:text-white">New Arrivals</Link></li>
+            <h4 className="font-bold mb-6 text-accent text-lg">Shop</h4>
+            <ul className="space-y-3 text-secondary/70 text-sm">
+              <li><Link to="/shop?category=Men" className="hover:text-accent transition-colors duration-300">Men's Collection</Link></li>
+              <li><Link to="/shop?category=Women" className="hover:text-accent transition-colors duration-300">Women's Collection</Link></li>
+              <li><Link to="/shop?category=Kids" className="hover:text-accent transition-colors duration-300">Kids' Collection</Link></li>
+              <li><Link to="/shop" className="hover:text-accent transition-colors duration-300">New Arrivals</Link></li>
             </ul>
           </div>
           <div>
-            <h4 className="font-bold mb-4 text-accent">Support</h4>
-            <ul className="space-y-2 text-gray-400 text-sm">
-              <li><Link to="/contact" className="hover:text-white">Contact Us</Link></li>
-              <li><Link to="/terms" className="hover:text-white">Terms & Conditions</Link></li>
-              <li><Link to="/return-policy" className="hover:text-white">Return & Refund Policy</Link></li>
-              <li><Link to="/shipping-policy" className="hover:text-white">Shipping Policy</Link></li>
-              <li><a href="#" className="hover:text-white">Privacy Policy</a></li>
+            <h4 className="font-bold mb-6 text-accent text-lg">Support</h4>
+            <ul className="space-y-3 text-secondary/70 text-sm">
+              <li><Link to="/contact" className="hover:text-accent transition-colors duration-300">Contact Us</Link></li>
+              <li><Link to="/terms" className="hover:text-accent transition-colors duration-300">Terms & Conditions</Link></li>
+              <li><Link to="/return-policy" className="hover:text-accent transition-colors duration-300">Return & Refund Policy</Link></li>
+              <li><Link to="/shipping-policy" className="hover:text-accent transition-colors duration-300">Shipping Policy</Link></li>
+              <li><a href="#" className="hover:text-accent transition-colors duration-300">Privacy Policy</a></li>
             </ul>
           </div>
           <div>
-            <h4 className="font-bold mb-4 text-accent">Connect</h4>
-            <div className="flex space-x-4 mb-4">
-              <a href="#" className="text-gray-400 hover:text-white"><Instagram className="w-5 h-5" /></a>
-              <a href="#" className="text-gray-400 hover:text-white"><Facebook className="w-5 h-5" /></a>
-              <a href="#" className="text-gray-400 hover:text-white"><Twitter className="w-5 h-5" /></a>
+            <h4 className="font-bold mb-6 text-accent text-lg">Connect</h4>
+            <div className="flex space-x-5 mb-6">
+              <a href="#" className="text-secondary/60 hover:text-accent transition-all duration-300 hover:scale-110"><Instagram className="w-6 h-6" /></a>
+              <a href="#" className="text-secondary/60 hover:text-accent transition-all duration-300 hover:scale-110"><Facebook className="w-6 h-6" /></a>
+              <a href="#" className="text-secondary/60 hover:text-accent transition-all duration-300 hover:scale-110"><Twitter className="w-6 h-6" /></a>
             </div>
-            <div className="text-gray-400 text-sm">
-              <p className="mb-1">📞 +91 9217853941</p>
-              <p>📍 Noida Extension, UP</p>
+            <div className="text-secondary/80 text-sm space-y-2">
+              <p className="flex items-center gap-2">
+                <span className="text-accent">📞</span> +91 9217853941
+              </p>
+              <p className="flex items-center gap-2">
+                <span className="text-accent">📍</span> Noida Extension, UP
+              </p>
             </div>
           </div>
         </div>
-        <div className="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500 text-sm">
+        <div className="border-t border-secondary/20 mt-12 pt-8 text-center text-secondary/60 text-sm">
           &copy; {new Date().getFullYear()} Paleev Creations. All rights reserved.
         </div>
       </div>
